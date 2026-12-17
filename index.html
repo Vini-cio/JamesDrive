@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>James Drive</title>
+	<meta name="description" content="Juego de conducción en canvas: lleva a James los 187 km que lo separan de casa esquivando tráfico, obras y manchas de aceite.">
+	<meta name="theme-color" content="#12142b">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='3' width='14' height='26' rx='5' fill='%23ffbe0b'/%3E%3Crect x='11' y='8' width='10' height='4' rx='1' fill='%231b2433'/%3E%3Crect x='11' y='21' width='10' height='3' rx='1' fill='%231b2433'/%3E%3C/svg%3E">
+	<link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+	<header class="cabecera">
+		<h1>James <span>Drive</span></h1>
+		<p>187 km de carretera entre la universidad y casa.</p>
+	</header>
+
+	<main class="escenario">
+		<aside class="panel panel-controles">
+			<h2>Cómo jugar</h2>
+			<ul class="controles">
+				<li><span><kbd aria-label="Flecha izquierda">←</kbd><kbd aria-label="Flecha derecha">→</kbd></span> Girar</li>
+				<li><span><kbd aria-label="Flecha arriba">↑</kbd></span> Acelerar</li>
+				<li><span><kbd aria-label="Flecha abajo">↓</kbd></span> Frenar</li>
+				<li><span><kbd>P</kbd></span> Pausa</li>
+				<li><span><kbd>M</kbd></span> Sonido</li>
+			</ul>
+			<p class="nota">También funciona con <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> y, en el móvil, con los botones táctiles.</p>
+
+			<h3>En la carretera</h3>
+			<ul class="leyenda">
+				<li><canvas data-icono="bidon" aria-hidden="true"></canvas><span><strong>Bidón:</strong> +30 de gasolina. Si se acaba, James se queda tirado.</span></li>
+				<li><canvas data-icono="aceite" aria-hidden="true"></canvas><span><strong>Aceite:</strong> el coche derrapa durante un momento.</span></li>
+				<li><canvas data-icono="obras" aria-hidden="true"></canvas><span><strong>Obras y tráfico:</strong> cada choque cuesta una vida.</span></li>
+				<li><canvas data-icono="coche" aria-hidden="true"></canvas><span><strong>Adelanta rozando</strong> a otro vehículo: +50 puntos.</span></li>
+			</ul>
+		</aside>
+
+		<div class="pantalla">
+			<div class="marco">
+				<canvas id="juego" width="360" height="640" role="img"
+					aria-label="Carretera vista desde arriba con el coche amarillo de James, el tráfico y el marcador">
+					Tu navegador no admite canvas.
+				</canvas>
+			</div>
+			<div class="botonera">
+				<button type="button" id="btn-pausa">Jugar</button>
+				<button type="button" id="btn-sonido" aria-pressed="true">Sonido: sí</button>
+			</div>
+			<div class="tactil" aria-hidden="true">
+				<div class="grupo">
+					<button type="button" data-accion="izq" tabindex="-1">◀</button>
+					<button type="button" data-accion="der" tabindex="-1">▶</button>
+				</div>
+				<div class="grupo">
+					<button type="button" data-accion="freno" tabindex="-1">Freno</button>
+					<button type="button" data-accion="acel" tabindex="-1">Gas</button>
+				</div>
+			</div>
+		</div>
+
+		<aside class="panel panel-historia">
+			<h2>La historia</h2>
+			<p><strong>James</strong> se fue a la universidad, a 187 km de distancia, pero olvidó algo muy importante.</p>
+			<p>Así que decide volver a casa conduciendo. El viaje empieza a plena luz del día y, si todo va bien, termina de noche con las luces del porche encendidas.</p>
+			<p class="pregunta">¿Podrás llevar a James a salvo?</p>
+
+			<h3>Tu récord</h3>
+			<dl id="record">
+				<div><dt>Puntos</dt><dd>0</dd></div>
+				<div><dt>Más lejos</dt><dd>0 km</dd></div>
+			</dl>
+			<p class="nota">Correr suma más puntos por kilómetro, pero gasta más gasolina.</p>
+		</aside>
+	</main>
+
+	<p id="anuncio" class="solo-lector" aria-live="polite"></p>
+
+	<footer class="pie">
+		<p>Hecho con HTML, CSS y JavaScript, sin imágenes: todo se dibuja en el canvas y los sonidos se sintetizan con Web Audio.</p>
+	</footer>
+
+	<script src="js/sonido.js"></script>
+	<script src="js/dibujo.js"></script>
+	<script src="js/juego.js"></script>
+</body>
+
+</html>

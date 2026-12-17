@@ -1,14 +1,329 @@
+:root {
+	--fondo: #12142b;
+	--tarjeta: rgba(255, 255, 255, 0.06);
+	--borde: rgba(255, 255, 255, 0.12);
+	--texto: #e9ebff;
+	--suave: #a9aed6;
+	--acento: #ffbe0b;
+	--acento-2: #fb5607;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+[hidden] {
+	display: none !important;
+}
+
 body {
-    width: 940px;
-    margin: 0 auto;
-    background-color: aquamarine;
+	margin: 0;
+	min-height: 100vh;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	color: var(--texto);
+	background:
+		radial-gradient(1200px 600px at 50% -10%, rgba(251, 86, 7, 0.22), transparent 60%),
+		radial-gradient(900px 500px at 100% 100%, rgba(58, 134, 255, 0.18), transparent 60%),
+		linear-gradient(180deg, #1b1d42 0%, var(--fondo) 55%, #0b0c1d 100%);
+	background-attachment: fixed;
 }
-h1 {
-    text-align: center;
+
+.cabecera {
+	text-align: center;
+	padding: 18px 16px 6px;
 }
-#miCanvas {
-    border: groove 2px red;
-    background-image: url("src/pista.png");
-    background-position: left;
-    box-shadow: 10px 10px 10px #888888;
+
+.cabecera h1 {
+	margin: 0;
+	font-size: clamp(2rem, 5vw, 2.8rem);
+	font-weight: 900;
+	font-style: italic;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.cabecera h1 span {
+	color: var(--acento);
+}
+
+.cabecera p {
+	margin: 4px 0 0;
+	color: var(--suave);
+}
+
+.escenario {
+	display: grid;
+	grid-template-columns: minmax(200px, 270px) auto minmax(200px, 270px);
+	gap: 28px;
+	justify-content: center;
+	align-items: start;
+	padding: 16px;
+}
+
+.panel {
+	background: var(--tarjeta);
+	border: 1px solid var(--borde);
+	border-radius: 18px;
+	padding: 18px 20px;
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	line-height: 1.5;
+}
+
+.panel h2 {
+	margin: 0 0 12px;
+	font-size: 1.15rem;
+	color: var(--acento);
+}
+
+.panel h3 {
+	margin: 20px 0 10px;
+	font-size: 0.95rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--suave);
+}
+
+.panel p {
+	margin: 0 0 10px;
+}
+
+.nota {
+	font-size: 0.85rem;
+	color: var(--suave);
+}
+
+.pregunta {
+	font-weight: 700;
+	color: #fff;
+}
+
+.controles,
+.leyenda {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.controles li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 4px 0;
+}
+
+.controles li > span {
+	display: inline-flex;
+	gap: 4px;
+	min-width: 64px;
+}
+
+kbd {
+	display: inline-block;
+	min-width: 26px;
+	padding: 2px 7px;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-bottom-width: 3px;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.08);
+	font: 600 0.85rem ui-monospace, Menlo, Consolas, monospace;
+	text-align: center;
+	color: #fff;
+}
+
+.nota kbd {
+	min-width: 0;
+	padding: 0 5px;
+	font-size: 0.75rem;
+}
+
+.leyenda li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 0;
+	font-size: 0.9rem;
+}
+
+.leyenda canvas {
+	flex: none;
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	background: #34373f;
+}
+
+#record {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	margin: 0 0 12px;
+}
+
+#record div {
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.06);
+}
+
+#record dt {
+	font-size: 0.75rem;
+	color: var(--suave);
+}
+
+#record dd {
+	margin: 2px 0 0;
+	font-weight: 800;
+	font-size: 1.05rem;
+	color: #fff;
+}
+
+.pantalla {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+}
+
+.marco {
+	padding: 6px;
+	border-radius: 24px;
+	background: linear-gradient(160deg, #2d3166, #171936);
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+#juego {
+	display: block;
+	width: min(360px, calc(100vw - 44px), calc((100vh - 200px) * 9 / 16));
+	aspect-ratio: 9 / 16;
+	height: auto;
+	border-radius: 18px;
+	background: #34373f;
+	touch-action: none;
+	cursor: pointer;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.botonera {
+	display: flex;
+	gap: 10px;
+}
+
+.botonera button {
+	padding: 9px 18px;
+	border: 1px solid var(--borde);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.08);
+	color: var(--texto);
+	font: 600 0.9rem system-ui, sans-serif;
+	cursor: pointer;
+	transition: background 0.2s, border-color 0.2s;
+}
+
+.botonera button:hover {
+	background: rgba(255, 255, 255, 0.15);
+	border-color: var(--acento);
+}
+
+button:focus-visible {
+	outline: 3px solid var(--acento);
+	outline-offset: 2px;
+}
+
+/* Controles táctiles: solo en pantallas sin ratón. */
+.tactil {
+	display: none;
+	width: 100%;
+	max-width: 380px;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.tactil .grupo {
+	display: flex;
+	gap: 10px;
+}
+
+.tactil button {
+	width: 74px;
+	height: 64px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+	font: 700 1rem system-ui, sans-serif;
+	touch-action: none;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+
+.tactil button[data-accion="acel"] {
+	background: rgba(46, 196, 182, 0.25);
+}
+
+.tactil button[data-accion="freno"] {
+	background: rgba(255, 77, 109, 0.22);
+}
+
+.tactil button.activo {
+	background: var(--acento);
+	color: #12142b;
+	transform: scale(0.96);
+}
+
+.pie {
+	text-align: center;
+	padding: 8px 16px 24px;
+	font-size: 0.85rem;
+	color: var(--suave);
+}
+
+.solo-lector {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+	.escenario {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: 560px;
+		margin: 0 auto;
+	}
+
+	.pantalla {
+		order: -1;
+	}
+}
+
+@media (hover: none) and (pointer: coarse) {
+	.tactil {
+		display: flex;
+	}
+
+	.cabecera {
+		padding-top: 10px;
+	}
+
+	.cabecera p {
+		display: none;
+	}
+
+	#juego {
+		width: min(360px, calc(100vw - 44px), calc((100vh - 230px) * 9 / 16));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.botonera button,
+	.tactil button {
+		transition: none;
+	}
 }
